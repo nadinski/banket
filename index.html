@@ -1,1238 +1,552 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
+<head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Полное меню | Шар-Шара</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>Банкетное меню | Shar-Shara</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Forum&family=Great+Vibes&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Great+Vibes&display=swap" rel="stylesheet" />
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        background: #f5f3f0;
-        font-family: "Forum", serif;
-        font-size: 18px;
-        color: #1e1e1e;
-        line-height: 1.5;
-        padding: 2rem 1rem;
-      }
-      .container {
-        max-width: 1400px;
-        margin: 0 auto;
-        background: #ffffff;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
-        padding: 3rem 2rem;
-        border-radius: 32px;
-      }
-      h1,
-      h2,
-      h3,
-      .script {
-        font-family: "Great Vibes", cursive;
-        font-weight: 400;
-        letter-spacing: 0.02em;
-        color: #000;
-      }
-      .main-title {
-        font-size: 3.8rem;
-        text-align: center;
-        border-bottom: 1px solid #d0d0d0;
-        padding-bottom: 1rem;
-        margin-bottom: 0.5rem;
-      }
-      .sub-header {
-        text-align: center;
-        font-size: 1.2rem;
-        text-transform: uppercase;
-        letter-spacing: 5px;
-        color: #5e5e5e;
-        margin-bottom: 2.5rem;
-      }
-      .section-title {
-        font-size: 2.8rem;
-        margin: 2.5rem 0 1.5rem;
-        border-bottom: 1px solid #ccc;
-        padding-bottom: 0.3rem;
-      }
-      .menu-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 2rem;
-      }
-      .menu-card {
-        background: #fefefe;
-        border-radius: 24px;
-        border: 1px solid #ececec;
-        overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
-        transition: 0.2s;
-        display: flex;
-        flex-direction: column;
-      }
-      .menu-card:hover {
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      }
-      .card-img {
-        width: 100%;
-        height: 180px;
-        background-color: #f0ede8;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #3f3f3f;
-        font-weight: 400;
-        border-bottom: 1px solid #ddd;
-      }
-      .card-img span {
-        background: rgba(255, 255, 255, 0.85);
-        padding: 0.3rem 1.2rem;
-        border-radius: 40px;
-        border: 1px solid #aaa;
-        font-size: 0.95rem;
-        backdrop-filter: blur(2px);
-      }
-      .card-content {
-        padding: 1.2rem 1.5rem 1.5rem;
-      }
-      .card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-wrap: wrap;
-        column-gap: 0.5rem;
-      }
-      .card-name {
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: #1e1e1e;
-      }
-      .card-weight {
-        color: #6f6f6f;
-        font-size: 0.95rem;
-        white-space: nowrap;
-      }
-      .card-price {
-        font-weight: 700;
-        font-size: 1.3rem;
-        color: #1e1e1e;
-        margin: 0.3rem 0 0.3rem;
-      }
-      .card-desc {
-        color: #5a5a5a;
-        font-size: 0.95rem;
-        line-height: 1.45;
-        border-top: 1px dotted #e0e0e0;
-        padding-top: 0.6rem;
-        margin-top: 0.3rem;
-      }
+        :root {
+            --bg: #f5f3f0;
+            --card-bg: #ffffff;
+            --gold: #c4a44a;
+            --gold-dark: #a8892e;
+            --text: #1a1a1a;
+            --text-soft: #4a4540;
+            --text-muted: #7a7570;
+            --border: #e8e2d8;
+            --border-gold: rgba(196, 164, 74, 0.3);
+            --shadow-card: 0 2px 12px rgba(0,0,0,0.05);
+            --font-title: 'Great Vibes', cursive;
+            --font-text: 'Forum', serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; }
 
-      .banquet-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2rem;
-        margin: 2rem 0 1rem;
-      }
-      .banquet-card {
-        flex: 1 1 300px;
-        background: #fdfdfd;
-        border: 1px solid #e2e2e2;
-        border-radius: 28px;
-        padding: 2rem 1.5rem;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
-      }
-      .banquet-card h3 {
-        font-size: 2.2rem;
-        text-align: center;
-      }
-      .price-badge {
-        font-family: "Forum", serif;
-        font-size: 2rem;
-        font-weight: 600;
-        text-align: center;
-        border-top: 2px dashed #ccc;
-        border-bottom: 2px dashed #ccc;
-        padding: 0.5rem 0;
-        margin: 1rem 0;
-      }
-      .banquet-list {
-        font-size: 0.95rem;
-        line-height: 1.5;
-      }
-      .banquet-list p {
-        margin: 0.5rem 0;
-      }
-      .banquet-img {
-        width: 100%;
-        height: 140px;
-        background: #e8e2d8;
-        border-radius: 20px;
-        margin-top: 1rem;
-        background-size: cover;
-        background-position: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #3f3f3f;
-      }
-      .tech-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 0.4rem 1.5rem;
-        background: #faf9f7;
-        padding: 2rem;
-        border-radius: 30px;
-        margin-top: 1.5rem;
-      }
-      .tech-item {
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 1px dotted #c0c0c0;
-        padding: 0.3rem 0;
-      }
-      .to-top {
-        position: fixed;
-        bottom: 25px;
-        right: 25px;
-        background: white;
-        color: #1e1e1e;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        font-size: 26px;
-        border: 1px solid #aaa;
-        opacity: 0;
-        transition: 0.2s;
-      }
-      .to-top.visible {
-        opacity: 1;
-      }
+        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, rgba(196,164,74,0.3), rgba(196,164,74,0.6), rgba(196,164,74,0.3));
+            border-radius: 1.5px;
+        }
+        * { scrollbar-width: thin; scrollbar-color: rgba(196,164,74,0.5) transparent; }
+
+        .app-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            overflow-y: auto; overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            background: var(--bg);
+            font-family: var(--font-text);
+            color: var(--text);
+        }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero-section {
+            position: relative; width: 100%; min-height: 100vh;
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        /* Оверлей стал прозрачнее, чтобы водопад был виден */
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.5) 60%, rgba(255,255,255,0.8) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2; width: 100%; max-width: 520px;
+            padding: 40px 16px 60px; display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Настоящий логотип */
+        .logo-img {
+            width: 180px; height: auto; margin-bottom: 16px;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+        }
+        .hero-title {
+            font-family: var(--font-title); font-size: 2.8rem; font-weight: 400;
+            color: var(--text); letter-spacing: 1px; text-align: center; line-height: 1.2; margin-bottom: 4px;
+        }
+        .hero-subtitle {
+            font-family: var(--font-text); font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 4px; color: var(--text-muted); margin-bottom: 32px;
+        }
+
+        .combo-grid {
+            display: flex; flex-direction: column; gap: 16px; width: 100%;
+        }
+        .combo-card {
+            background: var(--card-bg); border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow-card); border: 1px solid var(--border);
+            cursor: pointer; transition: all 0.35s ease; display: flex; flex-direction: column;
+        }
+        .combo-card:active { transform: scale(0.985); }
+        .combo-photo {
+            width: 100%; height: 180px; background-size: cover; background-position: center; position: relative;
+        }
+        .combo-number {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(6px);
+            width: 38px; height: 38px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-title); font-size: 1.4rem; color: var(--gold-dark);
+            border: 1px solid rgba(196,164,74,0.4);
+        }
+        .combo-body {
+            padding: 18px 16px 20px; flex: 1; display: flex; flex-direction: column;
+        }
+        .combo-body h3 {
+            font-family: var(--font-title); font-size: 1.6rem; font-weight: 400;
+            letter-spacing: 0.5px; margin-bottom: 10px; color: var(--text);
+        }
+        .combo-features {
+            list-style: none; font-family: var(--font-text); font-size: 0.9rem;
+            color: var(--text-soft); line-height: 1.7; margin-bottom: 14px; flex: 1;
+        }
+        .combo-features li::before { content: "— "; color: var(--gold); }
+        .combo-price {
+            font-family: var(--font-text); font-size: 1.3rem; font-weight: 400;
+            color: var(--gold-dark); letter-spacing: 0.5px;
+        }
+
+        /* ЗНАЧОК ХАЛЯЛЬ */
+        .halal-sticker {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+            animation: float 3s ease-in-out infinite; transition: all 0.3s ease;
+        }
+        .halal-sticker:hover { transform: scale(1.1); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); }
+        .halal-sticker img { width: 65px; height: auto; opacity: 0.95; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+        /* ДЕТАЛЬНЫЙ ЭКРАН */
+        .detail-screen { display: none; background: var(--bg); min-height: 100vh; }
+        .detail-screen.active { display: block; }
+        .detail-container {
+            max-width: 520px; margin: 0 auto; padding: 24px 16px 60px;
+            background: var(--card-bg); min-height: 100vh;
+        }
+        @keyframes fadeSlideIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+        .detail-screen.active .detail-container { animation: fadeSlideIn 0.3s ease; }
+
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--font-text); font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--gold-dark); cursor: pointer;
+            padding: 8px 0; margin-bottom: 20px; background: none; border: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .back-btn:active { opacity: 0.6; }
+        .back-arrow { font-size: 1.2rem; }
+
+        .detail-header { text-align: center; margin-bottom: 28px; }
+        .detail-header h2 { font-family: var(--font-title); font-size: 2.2rem; font-weight: 400; letter-spacing: 1px; }
+        .detail-price-badge {
+            display: inline-block; margin-top: 8px;
+            font-family: var(--font-text); font-size: 1.2rem; color: var(--gold-dark);
+            border: 1px solid var(--border-gold); padding: 6px 20px; border-radius: 30px;
+        }
+
+        .detail-section { margin-bottom: 28px; }
+        .detail-section h3 {
+            font-family: var(--font-title); font-size: 1.6rem; font-weight: 400;
+            letter-spacing: 0.5px; margin-bottom: 12px; padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-item {
+            background: #fcfbf9; border-radius: 14px; padding: 14px 16px;
+            margin-bottom: 10px; border: 1px solid var(--border);
+            display: flex; align-items: flex-start; gap: 12px;
+        }
+        .detail-item-img {
+            width: 70px; height: 70px; border-radius: 10px;
+            background-size: cover; background-position: center; flex-shrink: 0;
+            background-color: #f0ede8;
+        }
+        .detail-item-content { flex: 1; }
+        .detail-item-name { font-family: var(--font-text); font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+        .detail-item-comp { font-family: var(--font-text); font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+        .detail-item.note {
+            background: transparent; border: none; padding: 6px 0; display: block;
+            font-style: italic; color: var(--text-muted);
+        }
+        .detail-photo {
+            width: 100%; height: 160px; border-radius: 14px;
+            background-size: cover; background-position: center; margin-bottom: 10px;
+        }
+        .detail-photo-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+        }
+        .detail-photo-grid .detail-photo { height: 130px; margin-bottom: 0; }
+
+        @media (min-width: 600px) {
+            .combo-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+        }
     </style>
-  </head>
-  <body>
-    <div class="container">
-      <h1 class="main-title">Банкетный зал Шар-Шара</h1>
-      <div class="sub-header">полное меню</div>
+</head>
+<body>
+<div class="app-wrapper" id="appWrapper">
 
-      <!-- БАНКЕТНЫЕ ПРЕДЛОЖЕНИЯ (обновлённые) -->
-      <h2 class="section-title">Банкетные предложения</h2>
-      <div class="banquet-grid">
-        <!-- 1500 ₽ -->
-        <div class="banquet-card">
-          <h3>Банкет 1500 ₽</h3>
-          <div class="price-badge">1 500 ₽ / чел.</div>
-          <div class="banquet-list">
-            <p>
-              <strong>Салаты (3 вида по 100 гр):</strong> Цезарь с курицей,
-              Греческий, Оливье, Чапани, Из свежих овощей, Диёр, Московский
-            </p>
-            <p>
-              <strong>Первое (1 блюдо):</strong> Шурпа из говядины, Мастава, Суп
-              с тефтелями, Солянка, Борщ, Куриный с вермишелью, Машхурда
-            </p>
-            <p>
-              <strong>Второе (1 блюдо):</strong> Плов узбекский, Манты, Лагман
-              жареный, Шашлык куриный филе, Шашлык куриные крылья
-            </p>
-            <p><strong>Фрукты:</strong> Фруктовая тарелка №2 (нарезка)</p>
-            <p>
-              <strong>Напитки:</strong> Вода 1л, компот 1,5л, лимонад 1л, сок 1л
-            </p>
-            <p><strong>Выпечка:</strong> Лепешка из тандыра</p>
-          </div>
-          <div
-            class="banquet-img"
-            style="
-              background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22><rect width=%22100%22 height=%2260%22 fill=%22%23dcd3c9%22/><text x=%2218%22 y=%2235%22 fill=%22%233f3f3f%22 font-size=%2212%22>банкет 1500 ₽</text></svg>');
-            "
-          >
-            <span>банкет 1500 ₽</span>
-          </div>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div class="hero-section" id="mainScreen">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <!-- НАСТОЯЩИЙ ЛОГОТИП -->
+            <img src="https://shar-shara.ru/wp-content/uploads/2026/05/logo.svg" alt="Shar-Shara" class="logo-img" />
+            <h1 class="hero-title">Banquet Menu</h1>
+            <p class="hero-subtitle">Dubai · Zurich</p>
+            <div class="combo-grid" id="comboGrid"></div>
         </div>
-        <!-- 2000 ₽ -->
-        <div class="banquet-card">
-          <h3>Банкет 2000 ₽</h3>
-          <div class="price-badge">2 000 ₽ / чел.</div>
-          <div class="banquet-list">
-            <p>
-              <strong>Салаты (3 вида по 100 гр):</strong> Цезарь с курицей,
-              Бахор, Грибной с говядиной, Садаф, Диёр, Жасмин, Московский,
-              Чапани, Мясная тарелка
-            </p>
-            <p>
-              <strong>Первое (1 блюдо):</strong> Шурпа из баранины,
-              Каурма-шурпа, Суп в горшочке, Лагман, Чучвара
-            </p>
-            <p>
-              <strong>Второе (1 блюдо):</strong> Плов узбекский, Говядина
-              по-домашнему, Казан-кебаб из говядины/баранины, Мясо по-французски
-              (курица/говядина), Люля-кебаб
-            </p>
-            <p><strong>Фрукты:</strong> Фруктовая тарелка №2 (нарезка)</p>
-            <p>
-              <strong>Напитки:</strong> Вода 1л, компот 1,5л, лимонад 1л, сок 1л
-            </p>
-            <p><strong>Выпечка:</strong> Лепешка из тандыра</p>
-          </div>
-          <div
-            class="banquet-img"
-            style="
-              background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22><rect width=%22100%22 height=%2260%22 fill=%22%23d1c7bb%22/><text x=%2218%22 y=%2235%22 fill=%22%233f3f3f%22 font-size=%2212%22>банкет 2000 ₽</text></svg>');
-            "
-          >
-            <span>банкет 2000 ₽</span>
-          </div>
-        </div>
-        <!-- 2500 ₽ -->
-        <div class="banquet-card">
-          <h3>Банкет 2500 ₽</h3>
-          <div class="price-badge">2 500 ₽ / чел.</div>
-          <div class="banquet-list">
-            <p>
-              <strong>Салаты (4 вида по 100 гр):</strong> Цезарь с креветками,
-              Грибной с говядиной, Ташкент, Жасмин, Московский, Мясная тарелка,
-              Сырная тарелка, Оливье, Из свежих овощей
-            </p>
-            <p>
-              <strong>Первое (1 блюдо):</strong> Шурпа из баранины/говядины, Суп
-              в горшочке, Лагман, Голубцы с бульоном, Чучвара, Солянка
-            </p>
-            <p>
-              <strong>Второе (1 блюдо):</strong> Плов, Казан-кебаб
-              (говядина/баранина), Мясо по-французски из говядины, Медальон,
-              Шашлык из баранины (мякоть/на кости), Шашлык из говядины, Рулет
-            </p>
-            <p>
-              <strong>Фрукты (1 на выбор):</strong> Фруктовая №1 (целые) – 1
-              тарелка / №2 (нарезка) – 2 тарелки / №3 (арбуз, дыня) – 2 тарелки
-            </p>
-            <p>
-              <strong>Напитки:</strong> Айран 1л, вода 1л, компот 1,5л, лимонад
-              1,5л, сок 1л, лимонад 0,5л (2 шт)
-            </p>
-            <p><strong>Выпечка:</strong> Лепешка из тандыра, пахлава</p>
-          </div>
-          <div
-            class="banquet-img"
-            style="
-              background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22><rect width=%22100%22 height=%2260%22 fill=%22%23c4b9ab%22/><text x=%2218%22 y=%2235%22 fill=%22%233f3f3f%22 font-size=%2212%22>банкет 2500 ₽</text></svg>');
-            "
-          >
-            <span>банкет 2500 ₽</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========== ВСЕ ПОЗИЦИИ МЕНЮ (КАРТОЧКИ С ФОТО) ========= -->
-      <div id="full-menu-container"></div>
-
-      <!-- ТЕХНИЧЕСКОЕ МЕНЮ (краткий список для удобства) -->
-      <h2 class="section-title">Техническое меню</h2>
-      <div class="tech-grid" id="tech-list"></div>
-
-      <a href="#" class="to-top" id="toTop">↑</a>
     </div>
 
-    <script>
-      (function () {
-        // ----------------------------- БАНКЕТНЫЕ ОБНОВЛЕНЫ В HTML ВЫШЕ -----------------------------
-        // ----------------------------- ПОЛНЫЙ СПИСОК БЛЮД (БЕЗ СМАЙЛИКОВ, ФОТО-ПЛЕЙСХОЛДЕРЫ) -----------------------------
-        const dishes = [
-          // САЛАТЫ
-          {
-            cat: "Салаты",
-            name: "Цезарь с курицей",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Айсберг, куриное филе, сухарики, сыр пармезан, томаты черри, соус цезарь",
-            imgLabel: "Цезарь с кур.",
-          },
-          {
-            cat: "Салаты",
-            name: "Цезарь с креветками",
-            weight: "250 гр",
-            price: "389 р",
-            desc: "Айсберг, креветки, сухарики, пармезан, черри, соус цезарь",
-            imgLabel: "Цезарь с креветками",
-          },
-          {
-            cat: "Салаты",
-            name: "Греческий",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Помидоры, огурцы, красный лук, перец, фета, маслины, оливковое масло",
-            imgLabel: "Греческий",
-          },
-          {
-            cat: "Салаты",
-            name: "Оливье",
-            weight: "250 гр",
-            price: "249 р",
-            desc: "Картофель, морковь, яйца, колбаса, горошек, соленые огурцы, майонез",
-            imgLabel: "Оливье",
-          },
-          {
-            cat: "Салаты",
-            name: "Бахор",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Куриное филе, яйца, помидоры, огурцы, майонез",
-            imgLabel: "Бахор",
-          },
-          {
-            cat: "Салаты",
-            name: "Грибной с говядиной",
-            weight: "250 гр",
-            price: "319 р",
-            desc: "Маринованные грибы, соленые огурцы, говядина, горошек, майонез",
-            imgLabel: "Грибной",
-          },
-          {
-            cat: "Салаты",
-            name: "Ташкент",
-            weight: "250 гр",
-            price: "389 р",
-            desc: "Жареные баклажаны, картофель, перец, говядина, лук, морковь по-корейски, зелень, огурцы, помидоры",
-            imgLabel: "Ташкент",
-          },
-          {
-            cat: "Салаты",
-            name: "Чапани",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Свекла, картофель пай, огурцы, морковь по-корейски, колбаса вареная, майонез",
-            imgLabel: "Чапани",
-          },
-          {
-            cat: "Салаты",
-            name: "Микс из солений",
-            weight: "250 гр",
-            price: "249 р",
-            desc: "Соленые помидоры, огурцы, чеснок, перец острый",
-            imgLabel: "Соленья",
-          },
-          {
-            cat: "Салаты",
-            name: "Из свежих овощей",
-            weight: "250 гр",
-            price: "249 р",
-            desc: "Помидоры, огурцы, редис, зелень",
-            imgLabel: "Свежие овощи",
-          },
-          {
-            cat: "Салаты",
-            name: "Шакаров",
-            weight: "250 гр",
-            price: "249 р",
-            desc: "Помидоры, огурцы, лук, зелень, масло оливковое",
-            imgLabel: "Шакаров",
-          },
-          {
-            cat: "Салаты",
-            name: "Шакаров+чакки",
-            weight: "350 гр",
-            price: "299 р",
-            desc: "Помидоры, огурцы, лук, зелень, соус чакки",
-            imgLabel: "Шакаров+чакки",
-          },
-          {
-            cat: "Салаты",
-            name: "Микс по корейски",
-            weight: "250 гр",
-            price: "249 р",
-            desc: "Морковь по-корейски, капуста по-корейски, пекинская капуста по-корейски",
-            imgLabel: "Корейский микс",
-          },
-          {
-            cat: "Салаты",
-            name: "Садаф",
-            weight: "250 гр",
-            price: "319 р",
-            desc: "Говядина, соленые огурцы, маринованный лук, перец сладкий",
-            imgLabel: "Садаф",
-          },
-          {
-            cat: "Салаты",
-            name: "Диёр",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Филе куриное, яйца, картофель, сыр, кукуруза, майонез",
-            imgLabel: "Диёр",
-          },
-          {
-            cat: "Салаты",
-            name: "Жасмин",
-            weight: "250 гр",
-            price: "319 р",
-            desc: "Говядина, болгарский перец, лук, огурцы, помидоры, зелень, чеснок, соевый соус, оливковое масло",
-            imgLabel: "Жасмин",
-          },
-          {
-            cat: "Салаты",
-            name: "Московский",
-            weight: "250 гр",
-            price: "299 р",
-            desc: "Картофель, морковь, яйца, куриное филе, горошек, соленые огурцы, майонез",
-            imgLabel: "Московский",
-          },
-          {
-            cat: "Салаты",
-            name: "Мясная тарелка",
-            weight: "350 гр",
-            price: "400 р",
-            desc: "Курица, говядина, колбаса полукопченая, колбаса вареная",
-            imgLabel: "Мясная тарелка",
-          },
-          {
-            cat: "Салаты",
-            name: "Сырная тарелка",
-            weight: "200 гр",
-            price: "299 р",
-            desc: "Пармезан, гауда, сыр копченый",
-            imgLabel: "Сырная тарелка",
-          },
-          // ПЕРВЫЕ БЛЮДА
-          {
-            cat: "Первые блюда",
-            name: "Шурпа из баранины",
-            weight: "450 гр",
-            price: "320 р",
-            desc: "Баранина, картофель, морковь, лук, перец, зелень",
-            imgLabel: "Шурпа из баранины",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Шурпа из говядины",
-            weight: "450 гр",
-            price: "300 р",
-            desc: "Говядина, картофель, морковь, лук, перец, зелень",
-            imgLabel: "Шурпа из говядины",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Каурма-шурпа по узбекски",
-            weight: "450 гр",
-            price: "320 р",
-            desc: "Баранина, картофель, морковь, перец, нут, помидоры",
-            imgLabel: "Каурма-шурпа",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Суп в горшочке",
-            weight: "450 гр",
-            price: "320 р",
-            desc: "Баранина, картофель, морковь, перец, нут, курдюк, помидоры",
-            imgLabel: "Суп в горшочке",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Лагман",
-            weight: "450 гр",
-            price: "300 р",
-            desc: "Говядина, сельдерей, фасоль, пекинская капуста, перец, лук, чеснок, лапша",
-            imgLabel: "Лагман",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Мастава",
-            weight: "400 гр",
-            price: "290 р",
-            desc: "Фрикадельки из говядины, картофель, морковь, перец, рис, нут, фасоль",
-            imgLabel: "Мастава",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Суп с тефтелями",
-            weight: "400 гр",
-            price: "300 р",
-            desc: "Тефтели из говядины, картофель, морковь, перец, рис",
-            imgLabel: "Суп с тефтелями",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Голубцы с бульоном",
-            weight: "400 гр",
-            price: "300 р",
-            desc: "Говядина, картофель, морковь, перец, чеснок",
-            imgLabel: "Голубцы",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Чучвара по-узбекски",
-            weight: "400 гр",
-            price: "290 р",
-            desc: "Фарш из говядины, тесто, картофель, морковь, перец, лук, чеснок",
-            imgLabel: "Чучвара",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Солянка",
-            weight: "400 гр",
-            price: "250 р",
-            desc: "Говядина, сосиски, колбаса, соленые огурцы, томатная паста, маслины",
-            imgLabel: "Солянка",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Борщ",
-            weight: "400 гр",
-            price: "250 р",
-            desc: "Свекла, капуста, говядина, морковь, картофель, чеснок",
-            imgLabel: "Борщ",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Куриный с вермишелью",
-            weight: "400 гр",
-            price: "220 р",
-            desc: "Филе куриное, морковь, картофель, вермишель, лук",
-            imgLabel: "Куриный суп",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Рассольник",
-            weight: "400 гр",
-            price: "250 р",
-            desc: "Говядина, соленые огурцы, перловка, картофель, морковь",
-            imgLabel: "Рассольник",
-          },
-          {
-            cat: "Первые блюда",
-            name: "Машхурда",
-            weight: "400 гр",
-            price: "250 р",
-            desc: "Говядина, картофель, перец, маш, рис",
-            imgLabel: "Машхурда",
-          },
-          // ВТОРЫЕ БЛЮДА
-          {
-            cat: "Вторые блюда",
-            name: "Плов узбекский",
-            weight: "400 гр",
-            price: "300 р",
-            desc: "Рис, говядина/баранина, курдюк, морковь, нут, зира",
-            imgLabel: "Плов",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Плов узбекский на заказ",
-            weight: "1 кг",
-            price: "3000 р",
-            desc: "Рис, говядина/баранина, курдюк, морковь, нут, зира",
-            imgLabel: "Плов на заказ",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Манты",
-            weight: "350 гр",
-            price: "350 р",
-            desc: "Говядина, тесто, лук, специи",
-            imgLabel: "Манты",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Лагман жареный",
-            weight: "400 гр",
-            price: "350 р",
-            desc: "Говядина, яйца, пекинская капуста, перец, лук, чеснок, лапша",
-            imgLabel: "Лагман жареный",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Говядина по-домашнему",
-            weight: "400 гр",
-            price: "350 р",
-            desc: "Говядина, перец, лук, помидоры, картофель, чеснок",
-            imgLabel: "Говядина по-домашнему",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Казан-кебаб из говядины",
-            weight: "400 гр",
-            price: "400 р",
-            desc: "Говядина, картофель, помидоры, огурцы, лук",
-            imgLabel: "Казан-кебаб говяжий",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Казан-кебаб из баранины",
-            weight: "400 гр",
-            price: "420 р",
-            desc: "Баранина, картофель, помидоры, огурцы, лук",
-            imgLabel: "Казан-кебаб бараний",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Казан-кебаб 1 кг",
-            weight: "1 кг",
-            price: "2500 р",
-            desc: "Баранина/говядина, картофель, помидоры, огурцы, лук",
-            imgLabel: "Казан-кебаб 1кг",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Тандыр кебаб (заказ)",
-            weight: "1 кг",
-            price: "2000 р",
-            desc: "Баранина, специи",
-            imgLabel: "Тандыр кебаб",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Пельмени со сметаной",
-            weight: "400 гр",
-            price: "300 р",
-            desc: "Говядина, лук, тесто, сметана",
-            imgLabel: "Пельмени",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Гуляш из говядины с гарниром",
-            weight: "400 гр",
-            price: "320 р",
-            desc: "Говядина, перец, томатная паста, гарнир на выбор",
-            imgLabel: "Гуляш",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо жареное (говядина)",
-            weight: "300 гр",
-            price: "520 р",
-            desc: "Говядина, специи",
-            imgLabel: "Мясо жареное гов.",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо жареное (баранина)",
-            weight: "300 гр",
-            price: "550 р",
-            desc: "Баранина, специи",
-            imgLabel: "Мясо жареное бар.",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо жареное говядина 1кг",
-            weight: "1 кг",
-            price: "1800 р",
-            desc: "Говядина, специи",
-            imgLabel: "Мясо гов. 1кг",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо жареное баранина 1кг",
-            weight: "1 кг",
-            price: "2000 р",
-            desc: "Баранина, специи",
-            imgLabel: "Мясо бар. 1кг",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Чупонча (заказ)",
-            weight: "1 кг",
-            price: "2000 р",
-            desc: "Баранина, картофель",
-            imgLabel: "Чупонча",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Джиз-биз",
-            weight: "400 гр",
-            price: "400 р",
-            desc: "Говядина/баранина, картофель жареный",
-            imgLabel: "Джиз-биз",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо по-французски (курица)",
-            weight: "400 гр",
-            price: "300 р",
-            desc: "Курица, майонез, сыр, гарнир",
-            imgLabel: "Мясо по-франц. кур.",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Мясо по-французски (говядина)",
-            weight: "400 гр",
-            price: "350 р",
-            desc: "Говядина, майонез, сыр, гарнир",
-            imgLabel: "Мясо по-франц. гов.",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Стейк из говядины",
-            weight: "250 гр",
-            price: "500 р",
-            desc: "Говядина, специи",
-            imgLabel: "Стейк",
-          },
-          {
-            cat: "Вторые блюда",
-            name: "Медальон из говядины",
-            weight: "300 гр",
-            price: "450 р",
-            desc: "Говядина, помидоры, жареный картофель, соус",
-            imgLabel: "Медальон",
-          },
-          // ГАРНИРЫ
-          {
-            cat: "Гарниры",
-            name: "Картофель запеченный",
-            weight: "100 гр",
-            price: "100 р",
-            desc: "",
-            imgLabel: "Картофель запеч.",
-          },
-          {
-            cat: "Гарниры",
-            name: "Картофель жареный",
-            weight: "100 гр",
-            price: "100 р",
-            desc: "",
-            imgLabel: "Картофель жар.",
-          },
-          {
-            cat: "Гарниры",
-            name: "Греча отварная",
-            weight: "100 гр",
-            price: "80 р",
-            desc: "",
-            imgLabel: "Греча",
-          },
-          {
-            cat: "Гарниры",
-            name: "Рис отварной",
-            weight: "100 гр",
-            price: "80 р",
-            desc: "",
-            imgLabel: "Рис",
-          },
-          {
-            cat: "Гарниры",
-            name: "Макароны отварные",
-            weight: "100 гр",
-            price: "80 р",
-            desc: "",
-            imgLabel: "Макароны",
-          },
-          // ШАШЛЫКИ (все позиции из банкетных)
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из баранины (мякоть)",
-            weight: "200 гр",
-            price: "420 р",
-            desc: "",
-            imgLabel: "Шашлык бар. мякоть",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из баранины (корейка)",
-            weight: "250 гр",
-            price: "500 р",
-            desc: "",
-            imgLabel: "Шашлык бар. корейка",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из баранины (на кости)",
-            weight: "200 гр",
-            price: "420 р",
-            desc: "",
-            imgLabel: "Шашлык бар. кость",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из говядины",
-            weight: "200 гр",
-            price: "420 р",
-            desc: "",
-            imgLabel: "Шашлык гов.",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Рулет из говядины",
-            weight: "200 гр",
-            price: "420 р",
-            desc: "",
-            imgLabel: "Рулет",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из телятины",
-            weight: "200 гр",
-            price: "600 р",
-            desc: "",
-            imgLabel: "Шашлык телятина",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык куриный филе",
-            weight: "200 гр",
-            price: "320 р",
-            desc: "",
-            imgLabel: "Шашлык кур.филе",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык куриные крылья",
-            weight: "200 гр",
-            price: "300 р",
-            desc: "",
-            imgLabel: "Крылья",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из пяти шампуров",
-            weight: "400 гр",
-            price: "650 р",
-            desc: "",
-            imgLabel: "5 шампуров",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из трех шампуров",
-            weight: "300 гр",
-            price: "500 р",
-            desc: "",
-            imgLabel: "3 шампура",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Шашлык из лосося",
-            weight: "200 гр",
-            price: "700 р",
-            desc: "",
-            imgLabel: "Лосось",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Люля-кебаб из говядины",
-            weight: "200 гр",
-            price: "320 р",
-            desc: "",
-            imgLabel: "Люля",
-          },
-          {
-            cat: "Шашлыки",
-            name: "Овощи на мангале микс",
-            weight: "300 гр",
-            price: "300 р",
-            desc: "Шампиньоны, помидоры, перец, баклажаны",
-            imgLabel: "Овощи гриль",
-          },
-          // СОУСЫ
-          {
-            cat: "Соусы",
-            name: "Аджика",
-            weight: "40 гр",
-            price: "40 р",
-            desc: "",
-            imgLabel: "Аджика",
-          },
-          {
-            cat: "Соусы",
-            name: "Соус сырный",
-            weight: "40 гр",
-            price: "40 р",
-            desc: "",
-            imgLabel: "Сырный соус",
-          },
-          {
-            cat: "Соусы",
-            name: "Соус майонезный",
-            weight: "40 гр",
-            price: "40 р",
-            desc: "",
-            imgLabel: "Майонезный",
-          },
-          {
-            cat: "Соусы",
-            name: "Сметана",
-            weight: "40 гр",
-            price: "40 р",
-            desc: "",
-            imgLabel: "Сметана",
-          },
-          {
-            cat: "Соусы",
-            name: "Соус белый для мяса",
-            weight: "150 гр",
-            price: "100 р",
-            desc: "",
-            imgLabel: "Белый соус",
-          },
-          {
-            cat: "Соусы",
-            name: "Чакки",
-            weight: "300 гр",
-            price: "180 р",
-            desc: "",
-            imgLabel: "Чакки",
-          },
-          // ФРУКТЫ
-          {
-            cat: "Фрукты",
-            name: "Фруктовая тарелка №1 (целые)",
-            weight: "800 гр",
-            price: "800 р",
-            desc: "Яблоки, груша, мандарины, киви, бананы, виноград",
-            imgLabel: "Фрукты №1",
-          },
-          {
-            cat: "Фрукты",
-            name: "Фруктовая тарелка №2 (нарезка)",
-            weight: "450 гр",
-            price: "550 р",
-            desc: "Яблоки, груша, мандарины, киви, бананы, виноград",
-            imgLabel: "Фрукты №2",
-          },
-          {
-            cat: "Фрукты",
-            name: "Фруктовая тарелка №3 (арбуз, дыня)",
-            weight: "450 гр",
-            price: "450 р",
-            desc: "Арбуз, дыня",
-            imgLabel: "Фрукты №3",
-          },
-          // ВЫПЕЧКА
-          {
-            cat: "Выпечка",
-            name: "Лепешка из тандыра",
-            weight: "1 шт",
-            price: "60 р",
-            desc: "Мука, масло, соль, сахар, дрожжи",
-            imgLabel: "Лепешка",
-          },
-          {
-            cat: "Выпечка",
-            name: "Самса из тандыра",
-            weight: "1 шт",
-            price: "120 р",
-            desc: "Говядина, лук, специи, тесто",
-            imgLabel: "Самса",
-          },
-          {
-            cat: "Выпечка",
-            name: "Пахлава в ассортименте",
-            weight: "1 шт",
-            price: "70 р",
-            desc: "",
-            imgLabel: "Пахлава",
-          },
-          // ГОРЯЧИЕ НАПИТКИ
-          {
-            cat: "Горячие напитки",
-            name: "Кофе американо",
-            price: "80 р",
-            desc: "",
-            imgLabel: "Американо",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Кофе капучино",
-            price: "100 р",
-            desc: "",
-            imgLabel: "Капучино",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Кофе латте",
-            price: "110 р",
-            desc: "",
-            imgLabel: "Латте",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Кофе макачино",
-            price: "70 р",
-            desc: "",
-            imgLabel: "Макачино",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Кофе эспрессо",
-            price: "70 р",
-            desc: "",
-            imgLabel: "Эспрессо",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Чай зеленый/черный в стакане",
-            price: "60 р",
-            desc: "",
-            imgLabel: "Чай стакан",
-          },
-          {
-            cat: "Горячие напитки",
-            name: "Чай зеленый/черный в чайнике",
-            price: "100 р",
-            desc: "",
-            imgLabel: "Чай чайник",
-          },
-          // ХОЛОДНЫЕ НАПИТКИ
-          {
-            cat: "Холодные напитки",
-            name: "Айран",
-            weight: "0,5 л",
-            price: "110 р",
-            desc: "",
-            imgLabel: "Айран",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Вода",
-            weight: "0,5 л",
-            price: "70 р",
-            desc: "",
-            imgLabel: "Вода 0,5",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Вода питьевая газ/н.газ",
-            weight: "1 л",
-            price: "110 р",
-            desc: "",
-            imgLabel: "Вода 1л",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Компот",
-            weight: "1,5 / 0,25 л",
-            price: "200/60 р",
-            desc: "",
-            imgLabel: "Компот",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Морс",
-            weight: "1,5 / 0,25 л",
-            price: "200/60 р",
-            desc: "",
-            imgLabel: "Морс",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Лимонад RC",
-            weight: "0,5/1/1,5 л",
-            price: "110/170/210 р",
-            desc: "",
-            imgLabel: "Лимонад RC",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Лимонад в ассортименте",
-            weight: "0,33/0,5 л",
-            price: "85/105 р",
-            desc: "",
-            imgLabel: "Лимонад",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Сок в ассортименте",
-            weight: "0,2/1 л",
-            price: "70/160 р",
-            desc: "",
-            imgLabel: "Сок",
-          },
-          {
-            cat: "Холодные напитки",
-            name: "Чай холодный",
-            weight: "0,5 л",
-            price: "110 р",
-            desc: "",
-            imgLabel: "Холодный чай",
-          },
-        ];
+    <!-- ЗНАЧОК ХАЛЯЛЬ -->
+    <div class="halal-sticker">
+        <img src="https://shar-shara.ru/wp-content/uploads/2026/05/halal.svg" alt="Halal Certified" />
+    </div>
 
-        // Группировка по категориям
-        const container = document.getElementById("full-menu-container");
-        const categories = [...new Set(dishes.map((d) => d.cat))];
-        categories.forEach((cat) => {
-          const section = document.createElement("div");
-          const title = document.createElement("h2");
-          title.className = "section-title";
-          title.textContent = cat;
-          section.appendChild(title);
-          const grid = document.createElement("div");
-          grid.className = "menu-grid";
-          dishes
-            .filter((d) => d.cat === cat)
-            .forEach((dish) => {
-              const card = document.createElement("div");
-              card.className = "menu-card";
-              // Фото-заглушка без эмодзи
-              const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><rect width="100" height="60" fill="#e0d9cf"/><text x="10" y="35" fill="#3f3f3f" font-size="12" font-family="Forum">${
-                dish.imgLabel || dish.name
-              }</text></svg>`;
-              const encoded =
-                "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-              card.innerHTML = `
-                <div class="card-img" style="background-image: url('${encoded}');"><span>${
-                dish.imgLabel || dish.name
-              }</span></div>
-                <div class="card-content">
-                    <div class="card-header">
-                        <span class="card-name">${dish.name}</span>
-                        ${
-                          dish.weight
-                            ? `<span class="card-weight">${dish.weight}</span>`
-                            : ""
-                        }
-                    </div>
-                    <div class="card-price">${dish.price}</div>
-                    ${
-                      dish.desc
-                        ? `<div class="card-desc">${dish.desc}</div>`
-                        : ""
-                    }
+    <!-- ДЕТАЛЬНЫЙ ЭКРАН -->
+    <div class="detail-screen" id="detailScreen">
+        <div class="detail-container" id="detailContainer"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const wrapper = document.getElementById('appWrapper');
+    const mainScreen = document.getElementById('mainScreen');
+    const detailScreen = document.getElementById('detailScreen');
+    const detailContainer = document.getElementById('detailContainer');
+    const comboGrid = document.getElementById('comboGrid');
+
+    wrapper.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    wrapper.addEventListener('touchmove', e => e.stopPropagation(), { passive: true });
+
+    const BASE_URL = 'https://shar-shara.ru/wp-content/uploads/2026/05/';
+
+    const PHOTOS = {
+        waterfall: BASE_URL + 'background-scaled.webp',
+        combo1: BASE_URL + 'Menu-1.webp',
+        combo2: BASE_URL + 'Menu-2.webp',
+        combo3: BASE_URL + 'Menu-3.webp',
+        combo4: BASE_URL + 'Menu-4.webp',
+        fish: BASE_URL + 'Fried-Fish.webp',
+        chicken: BASE_URL + 'Whole-Roasted-Chicken.webp',
+        'Caesar with Chicken': BASE_URL + 'Caesar-with-Chicken.webp',
+        'Greek': BASE_URL + 'Greek.webp',
+        'Olivier': BASE_URL + 'Olivier.webp',
+        'Chaponi': BASE_URL + 'Chaponi.webp',
+        'Diyor': BASE_URL + 'Diyor.webp',
+        'Moskovsky': BASE_URL + 'Moskovsky.webp',
+        'Pickled Mix': BASE_URL + 'Pickled-Mix.webp',
+        'Jasmine': BASE_URL + 'Jasmine.webp',
+        'Mushroom with Beef': BASE_URL + 'Mushroom-with-Beef.webp',
+        'Vegetable Salad': BASE_URL + 'Vegetable-Salad.webp',
+        'Meat Platter': BASE_URL + 'Meat-Platter.webp',
+        'Cheese Platter': BASE_URL + 'Cheese-Platter.webp',
+        'Beef Shurpa': BASE_URL + 'Beef-Shurpa.webp',
+        'Lamb Shurpa': BASE_URL + 'Lamb-Shurpa.webp',
+        'Zhavari': BASE_URL + 'Zhavari.webp',
+        'Mastava': BASE_URL + 'Mastava.webp',
+        'Meatball Soup': BASE_URL + 'Meatball-Soup.webp',
+        'Uzbek Plov': BASE_URL + 'Uzbek-Plov.webp',
+        'Kazan-Kebab': BASE_URL + 'Kazan-Kebab.webp',
+        'Shashlik (choice of)': BASE_URL + 'Shashlik-choice-of.webp',
+        'Fruit Platter': BASE_URL + 'Fruit-Platter.webp',
+        'Pineapple Platter': BASE_URL + 'Pineapple-Platter.webp',
+        'Citrus Platter': BASE_URL + 'Citrus-Platter.webp',
+        'Nuts & Dried Fruits': BASE_URL + 'Nuts-Dried-Fruits.webp',
+        'Tandoor Flatbread': BASE_URL + 'Tandoor-Flatbread.webp',
+        'Strawberry Rosette': BASE_URL + 'Strawberry-Rosette.webp',
+        'Lingonberry Monogram': BASE_URL + 'Lingonberry-Monogram.webp',
+        'Apple Tart': BASE_URL + 'Apple-Tart.webp',
+        'Carrot Cake': BASE_URL + 'Carrot-Cake.webp',
+        "Fokin's Smetannik": BASE_URL + 'Fokins-Smetannik.webp',
+        'Cake (choice of)': BASE_URL + 'Cake-choice-of.webp',
+        'Cream Soda Lemonade': BASE_URL + 'Cream-Soda-Lemonade.webp',
+        'Pear Lemonade': BASE_URL + 'Pear-Lemonade.webp',
+        'Tarragon Lemonade': BASE_URL + 'Tarragon-Lemonade.webp',
+        'Multifruit Juice': BASE_URL + 'Multifruit-Juice.webp',
+        'Black Iced Tea': BASE_URL + 'Black-Iced-Tea.webp',
+        'Green Iced Tea': BASE_URL + 'Green-Iced-Tea.webp',
+        'Mineral Water': BASE_URL + 'Mineral-Water.webp',
+        'Philadelphia Roll': BASE_URL + 'Philadelphia-Roll.webp',
+        'Baked Rolls': BASE_URL + 'Baked-Rolls.webp',
+        'Extended Fruit Platter': BASE_URL + 'Extended-Fruit-Platter.webp',
+    };
+    const placeholder = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><rect width="100" height="60" fill="#e8e2d8"/></svg>');
+
+    mainScreen.style.backgroundImage = `url('${PHOTOS.waterfall}')`;
+
+    const combos = [
+        // Menu 1
+        {
+            id:1, title:"Menu One", price:"€45 / person", photo:PHOTOS.combo1,
+            features:["Three salads of choice","Beef Shurpa","Uzbek Plov","Seasonal fruits","Tandoor flatbread","Unlimited tea"],
+            sections:[
+                { title:"Salads", items:[
+                    { name:"Caesar with Chicken", comp:"Iceberg lettuce, chicken fillet, croutons, parmesan, cherry tomatoes, Caesar dressing.", photo:PHOTOS['Caesar with Chicken'] },
+                    { name:"Greek", comp:"Tomatoes, cucumbers, red onion, bell pepper, feta cheese, olives, olive oil.", photo:PHOTOS['Greek'] },
+                    { name:"Olivier", comp:"Potatoes, carrots, eggs, bologna, peas, pickles, mayonnaise.", photo:PHOTOS['Olivier'] },
+                    { name:"Chaponi", comp:"Beetroot, potato crisps, cucumbers, Korean carrots, bologna, mayonnaise.", photo:PHOTOS['Chaponi'] },
+                    { name:"Diyor", comp:"Chicken fillet, eggs, potatoes, cheese, canned corn, mayonnaise.", photo:PHOTOS['Diyor'] },
+                    { name:"Moskovsky", comp:"Potatoes, carrots, eggs, chicken fillet, peas, pickles, mayonnaise.", photo:PHOTOS['Moskovsky'] },
+                    { name:"Pickled Mix", comp:"Pickled tomatoes, cucumbers, garlic, hot pepper.", photo:PHOTOS['Pickled Mix'] }
+                ]},
+                { title:"First Course", items:[
+                    { name:"Beef Shurpa", comp:"Beef, potatoes, carrots, onion, bell pepper, spices, herbs.", photo:PHOTOS['Beef Shurpa'] }
+                ]},
+                { title:"Main Course", items:[
+                    { name:"Uzbek Plov", comp:"Rice, beef, lamb fat, carrots, chickpeas, spices, vegetable oil.", photo:PHOTOS['Uzbek Plov'] }
+                ]},
+                { title:"Fruits", items:[
+                    { name:"Fruit Platter", comp:"Bananas, grapes, pear, mandarin, apple, kiwi, persimmon or plum.", photo:PHOTOS['Fruit Platter'] }
+                ]},
+                { title:"Bakery", items:[
+                    { name:"Tandoor Flatbread", comp:"", photo:PHOTOS['Tandoor Flatbread'] }
+                ]},
+                { title:"Beverages", items:[
+                    { name:"Tea (unlimited)", comp:"" }
+                ]}
+            ]
+        },
+        // Menu 2
+        {
+            id:2, title:"Menu Two", price:"€68 / person", photo:PHOTOS.combo2,
+            features:["Four salads of choice","Cold starters","First course","Main course","Fruits & Nuts","Bakery — five options","Beverages — one option"],
+            sections:[
+                { title:"Salads", items:[
+                    { name:"Caesar with Chicken", comp:"Iceberg lettuce, chicken fillet, croutons, parmesan, cherry tomatoes, Caesar dressing.", photo:PHOTOS['Caesar with Chicken'] },
+                    { name:"Greek", comp:"Tomatoes, cucumbers, red onion, bell pepper, feta, olives, olive oil.", photo:PHOTOS['Greek'] },
+                    { name:"Olivier", comp:"Potatoes, carrots, eggs, bologna, peas, pickles, mayonnaise.", photo:PHOTOS['Olivier'] },
+                    { name:"Chaponi", comp:"Beetroot, potato crisps, cucumbers, Korean carrots, bologna, mayonnaise.", photo:PHOTOS['Chaponi'] },
+                    { name:"Diyor", comp:"Chicken fillet, eggs, potatoes, cheese, corn, mayonnaise.", photo:PHOTOS['Diyor'] },
+                    { name:"Moskovsky", comp:"Potatoes, carrots, eggs, chicken, peas, pickles, mayonnaise.", photo:PHOTOS['Moskovsky'] },
+                    { name:"Pickled Mix", comp:"Pickled tomatoes, cucumbers, garlic, hot pepper.", photo:PHOTOS['Pickled Mix'] },
+                    { name:"Jasmine", comp:"Beef, bell pepper, onion, cucumbers, tomatoes, herbs, garlic, soy sauce, olive oil.", photo:PHOTOS['Jasmine'] },
+                    { name:"Mushroom with Beef", comp:"Marinated mushrooms, pickles, beef, peas, mayonnaise.", photo:PHOTOS['Mushroom with Beef'] }
+                ]},
+                { title:"Cold Starters", items:[
+                    { name:"Meat Platter", comp:"Chicken, beef, semi-smoked sausage, bologna.", photo:PHOTOS['Meat Platter'] },
+                    { name:"Cheese Platter", comp:"Four varieties of cheese.", photo:PHOTOS['Cheese Platter'] }
+                ]},
+                { title:"First Course", items:[
+                    { name:"Beef Shurpa", comp:"Beef, potatoes, carrots, onion, bell pepper, spices, herbs.", photo:PHOTOS['Beef Shurpa'] },
+                    { name:"Lamb Shurpa", comp:"Lamb, potatoes, carrots, onion, bell pepper, spices, herbs.", photo:PHOTOS['Lamb Shurpa'] },
+                    { name:"Zhavari", comp:"Carrots, potatoes, mung beans, beans, chickpeas, zhavari, spices, herbs.", photo:PHOTOS['Zhavari'] },
+                    { name:"Mastava", comp:"Rice, potatoes, carrots, onion, tomatoes, beef, herbs, spices.", photo:PHOTOS['Mastava'] },
+                    { name:"Meatball Soup", comp:"Beef meatballs, rice, onion, carrots, potatoes, bell pepper, tomato, herbs.", photo:PHOTOS['Meatball Soup'] }
+                ]},
+                { title:"Main Course", items:[
+                    { name:"Uzbek Plov", comp:"Rice, beef, lamb fat, carrots, chickpeas, spices, vegetable oil.", photo:PHOTOS['Uzbek Plov'] },
+                    { name:"Kazan-Kebab", comp:"Beef, potatoes, onion, garlic, herbs, spices, vegetable oil.", photo:PHOTOS['Kazan-Kebab'] },
+                    { name:"Shashlik (choice of)", comp:"Lamb rack, lamb fillet, chicken, beef, lulya kebab.", photo:PHOTOS['Shashlik (choice of)'] }
+                ]},
+                { title:"Fruits & Nuts", items:[
+                    { name:"Fruit Platter", comp:"Bananas, grapes, pear, mandarin, apple, kiwi, persimmon or plum.", photo:PHOTOS['Fruit Platter'] },
+                    { name:"Pineapple Platter", comp:"", photo:PHOTOS['Pineapple Platter'] },
+                    { name:"Citrus Platter", comp:"", photo:PHOTOS['Citrus Platter'] },
+                    { name:"Nuts & Dried Fruits", comp:"Dried apricots, prunes, raisins, figs, almonds, cashews, walnuts, pistachios.", photo:PHOTOS['Nuts & Dried Fruits'] }
+                ]},
+                { title:"Bakery & Desserts", items:[
+                    { name:"Tandoor Flatbread", comp:"", photo:PHOTOS['Tandoor Flatbread'] },
+                    { name:"Strawberry Rosette", comp:"", photo:PHOTOS['Strawberry Rosette'] },
+                    { name:"Lingonberry Monogram", comp:"Puff pastry, lingonberry, powdered sugar.", photo:PHOTOS['Lingonberry Monogram'] },
+                    { name:"Apple Tart", comp:"Shortcrust pastry, apples, cinnamon, caramel.", photo:PHOTOS['Apple Tart'] },
+                    { name:"Carrot Cake", comp:"Carrots, walnuts, cream cheese frosting, cinnamon.", photo:PHOTOS['Carrot Cake'] },
+                    { name:"Fokin's Smetannik", comp:"Sour cream sponge, vanilla cream, walnuts.", photo:PHOTOS["Fokin's Smetannik"] },
+                    { name:"Cake (choice of)", comp:"Napoleon, New York Cheesecake, Blueberry Cake, Red Velvet, Honey Cake.", photo:PHOTOS['Cake (choice of)'] }
+                ]},
+                { title:"Beverages", items:[
+                    { name:"Cream Soda Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Cream Soda Lemonade'] },
+                    { name:"Pear Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Pear Lemonade'] },
+                    { name:"Tarragon Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Tarragon Lemonade'] },
+                    { name:"Mineral Water", comp:"Borjomi, Georgia.", photo:PHOTOS['Mineral Water'] },
+                    { name:"Also available…", comp:"RC Cola, Dobry juice, homemade compote, still/sparkling water, tea.", note:true }
+                ]}
+            ]
+        },
+        // Menu 3
+        {
+            id:3, title:"Menu Three", price:"€95 / person", photo:PHOTOS.combo3,
+            features:["Four salads","Cold starters","First course","Hot dish of choice","Main course","Fruits & Nuts","Bakery — five options","Beverages"],
+            sections:[
+                { title:"Salads", items:[
+                    { name:"Caesar with Chicken", comp:"Iceberg lettuce, chicken fillet, croutons, parmesan, cherry tomatoes, Caesar dressing.", photo:PHOTOS['Caesar with Chicken'] },
+                    { name:"Greek", comp:"Tomatoes, cucumbers, red onion, bell pepper, feta, olives, olive oil.", photo:PHOTOS['Greek'] },
+                    { name:"Olivier", comp:"Potatoes, carrots, eggs, bologna, peas, pickles, mayonnaise.", photo:PHOTOS['Olivier'] },
+                    { name:"Jasmine", comp:"Beef, bell pepper, onion, cucumbers, tomatoes, herbs, garlic, soy sauce, olive oil.", photo:PHOTOS['Jasmine'] },
+                    { name:"Chaponi", comp:"Beetroot, potato crisps, cucumbers, Korean carrots, bologna, mayonnaise.", photo:PHOTOS['Chaponi'] },
+                    { name:"Diyor", comp:"Chicken fillet, eggs, potatoes, cheese, corn, mayonnaise.", photo:PHOTOS['Diyor'] },
+                    { name:"Moskovsky", comp:"Potatoes, carrots, eggs, chicken, peas, pickles, mayonnaise.", photo:PHOTOS['Moskovsky'] },
+                    { name:"Pickled Mix", comp:"Pickled tomatoes, cucumbers, garlic, hot pepper.", photo:PHOTOS['Pickled Mix'] },
+                    { name:"Mushroom with Beef", comp:"Marinated mushrooms, pickles, beef, peas, mayonnaise.", photo:PHOTOS['Mushroom with Beef'] },
+                    { name:"Vegetable Salad", comp:"Tomatoes, cucumbers, herbs.", photo:PHOTOS['Vegetable Salad'] }
+                ]},
+                { title:"Cold Starters", items:[
+                    { name:"Meat Platter", comp:"Chicken, beef, semi-smoked sausage, bologna.", photo:PHOTOS['Meat Platter'] },
+                    { name:"Cheese Platter", comp:"Four varieties of cheese.", photo:PHOTOS['Cheese Platter'] }
+                ]},
+                { title:"First Course", items:[
+                    { name:"Lamb Shurpa", comp:"Lamb, potatoes, carrots, onion, bell pepper, spices, herbs.", photo:PHOTOS['Lamb Shurpa'] }
+                ]},
+                { title:"Hot Dish", photoGrid:true, items:[
+                    { name:"Fried Fish", comp:"White fish fillet, lemon, herbs, tartar sauce, olive oil.", photo:PHOTOS.fish },
+                    { name:"Whole Roasted Chicken", comp:"Whole chicken roasted over open fire, served with lemons, onion, lettuce, cucumbers.", photo:PHOTOS.chicken }
+                ]},
+                { title:"Main Course", items:[
+                    { name:"Uzbek Plov", comp:"Rice, beef, lamb fat, carrots, chickpeas, spices, vegetable oil.", photo:PHOTOS['Uzbek Plov'] },
+                    { name:"Kazan-Kebab", comp:"Beef, potatoes, onion, garlic, herbs, spices.", photo:PHOTOS['Kazan-Kebab'] },
+                    { name:"Shashlik Assorted", comp:"Lamb rack, chicken chunks, beef chunks, lamb chunks, beef lulya.", photo:PHOTOS['Shashlik (choice of)'] }
+                ]},
+                { title:"Fruits & Nuts", items:[
+                    { name:"Extended Fruit Platter", comp:"Pineapple, red dragon fruit, mango, pomegranate.", photo:PHOTOS['Extended Fruit Platter'] }
+                ]},
+                { title:"Bakery & Desserts", items:[
+                    { name:"Tandoor Flatbread", comp:"", photo:PHOTOS['Tandoor Flatbread'] },
+                    { name:"Strawberry Rosette", comp:"", photo:PHOTOS['Strawberry Rosette'] },
+                    { name:"Lingonberry Monogram", comp:"Puff pastry, lingonberry, powdered sugar.", photo:PHOTOS['Lingonberry Monogram'] },
+                    { name:"Apple Tart", comp:"Shortcrust pastry, apples, cinnamon, caramel.", photo:PHOTOS['Apple Tart'] },
+                    { name:"Carrot Cake", comp:"Carrots, walnuts, cream cheese frosting, cinnamon.", photo:PHOTOS['Carrot Cake'] },
+                    { name:"Fokin's Smetannik", comp:"Sour cream sponge, vanilla cream, walnuts.", photo:PHOTOS["Fokin's Smetannik"] },
+                    { name:"Cake (choice of)", comp:"Napoleon, New York Cheesecake, Blueberry Cake, Red Velvet, Honey Cake.", photo:PHOTOS['Cake (choice of)'] }
+                ]},
+                { title:"Beverages", items:[
+                    { name:"Cream Soda Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Cream Soda Lemonade'] },
+                    { name:"Pear Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Pear Lemonade'] },
+                    { name:"Tarragon Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Tarragon Lemonade'] },
+                    { name:"Mineral Water", comp:"Borjomi, Georgia.", photo:PHOTOS['Mineral Water'] },
+                    { name:"Also available…", comp:"RC Cola, Dobry juice, homemade compote, still/sparkling water, tea.", note:true }
+                ]}
+            ]
+        },
+        // Menu 4
+        {
+            id:4, title:"Menu Four", price:"€135 / person", photo:PHOTOS.combo4,
+            features:["Four salads","Cold starters","Sushi rolls","First course","Hot dish of choice","Main course","Fruits & Nuts","Bakery — five options","Premium beverages"],
+            sections:[
+                { title:"Salads", items:[
+                    { name:"Caesar with Chicken", comp:"Iceberg lettuce, chicken fillet, croutons, parmesan, cherry tomatoes, Caesar dressing.", photo:PHOTOS['Caesar with Chicken'] },
+                    { name:"Greek", comp:"Tomatoes, cucumbers, red onion, bell pepper, feta, olives, olive oil.", photo:PHOTOS['Greek'] },
+                    { name:"Olivier", comp:"Potatoes, carrots, eggs, bologna, peas, pickles, mayonnaise.", photo:PHOTOS['Olivier'] },
+                    { name:"Jasmine", comp:"Beef, bell pepper, onion, cucumbers, tomatoes, herbs, garlic, soy sauce, olive oil.", photo:PHOTOS['Jasmine'] },
+                    { name:"Chaponi", comp:"Beetroot, potato crisps, cucumbers, Korean carrots, bologna, mayonnaise.", photo:PHOTOS['Chaponi'] },
+                    { name:"Diyor", comp:"Chicken fillet, eggs, potatoes, cheese, corn, mayonnaise.", photo:PHOTOS['Diyor'] },
+                    { name:"Moskovsky", comp:"Potatoes, carrots, eggs, chicken, peas, pickles, mayonnaise.", photo:PHOTOS['Moskovsky'] },
+                    { name:"Pickled Mix", comp:"Pickled tomatoes, cucumbers, garlic, hot pepper.", photo:PHOTOS['Pickled Mix'] },
+                    { name:"Mushroom with Beef", comp:"Marinated mushrooms, pickles, beef, peas, mayonnaise.", photo:PHOTOS['Mushroom with Beef'] },
+                    { name:"Vegetable Salad", comp:"Tomatoes, cucumbers, herbs.", photo:PHOTOS['Vegetable Salad'] }
+                ]},
+                { title:"Cold Starters", items:[
+                    { name:"Meat Platter", comp:"Chicken, beef, semi-smoked sausage, bologna.", photo:PHOTOS['Meat Platter'] },
+                    { name:"Cheese Platter", comp:"Four varieties of cheese.", photo:PHOTOS['Cheese Platter'] }
+                ]},
+                { title:"Sushi Rolls", items:[
+                    { name:"Philadelphia Roll", comp:"Salmon, cream cheese, cucumber, nori, rice, sesame.", photo:PHOTOS['Philadelphia Roll'] },
+                    { name:"Baked Rolls", comp:"Salmon, cream cheese, rice, nori, unagi sauce, baked to perfection.", photo:PHOTOS['Baked Rolls'] }
+                ]},
+                { title:"First Course", items:[
+                    { name:"Lamb Shurpa", comp:"Lamb, potatoes, carrots, onion, bell pepper, spices, herbs.", photo:PHOTOS['Lamb Shurpa'] }
+                ]},
+                { title:"Hot Dish", photoGrid:true, items:[
+                    { name:"Fried Fish", comp:"White fish fillet, lemon, herbs, tartar sauce.", photo:PHOTOS.fish },
+                    { name:"Whole Roasted Chicken", comp:"Whole chicken roasted over open fire, served with lemons, onion, lettuce, cucumbers.", photo:PHOTOS.chicken }
+                ]},
+                { title:"Main Course", items:[
+                    { name:"Uzbek Plov", comp:"Rice, beef, lamb fat, carrots, chickpeas, spices.", photo:PHOTOS['Uzbek Plov'] },
+                    { name:"Kazan-Kebab", comp:"Beef, potatoes, onion, garlic, herbs, spices.", photo:PHOTOS['Kazan-Kebab'] },
+                    { name:"Shashlik Assorted", comp:"Lamb rack, chicken chunks, beef chunks, lamb chunks, beef lulya.", photo:PHOTOS['Shashlik (choice of)'] }
+                ]},
+                { title:"Fruits & Nuts", items:[
+                    { name:"Extended Fruit Platter", comp:"Pineapple, red dragon fruit, mango, pomegranate.", photo:PHOTOS['Extended Fruit Platter'] }
+                ]},
+                { title:"Bakery & Desserts", items:[
+                    { name:"Tandoor Flatbread", comp:"", photo:PHOTOS['Tandoor Flatbread'] },
+                    { name:"Strawberry Rosette", comp:"", photo:PHOTOS['Strawberry Rosette'] },
+                    { name:"Lingonberry Monogram", comp:"Puff pastry, lingonberry, powdered sugar.", photo:PHOTOS['Lingonberry Monogram'] },
+                    { name:"Apple Tart", comp:"Shortcrust pastry, apples, cinnamon, caramel.", photo:PHOTOS['Apple Tart'] },
+                    { name:"Carrot Cake", comp:"Carrots, walnuts, cream cheese frosting, cinnamon.", photo:PHOTOS['Carrot Cake'] },
+                    { name:"Fokin's Smetannik", comp:"Sour cream sponge, vanilla cream, walnuts.", photo:PHOTOS["Fokin's Smetannik"] },
+                    { name:"Cake (choice of)", comp:"Napoleon, New York Cheesecake, Blueberry Cake, Red Velvet, Honey Cake.", photo:PHOTOS['Cake (choice of)'] }
+                ]},
+                { title:"Beverages", items:[
+                    { name:"Cream Soda Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Cream Soda Lemonade'] },
+                    { name:"Pear Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Pear Lemonade'] },
+                    { name:"Tarragon Lemonade", comp:"Natakhtari, Georgia.", photo:PHOTOS['Tarragon Lemonade'] },
+                    { name:"Multifruit Juice", comp:"Rich, Russia.", photo:PHOTOS['Multifruit Juice'] },
+                    { name:"Black Iced Tea", comp:"Lipton.", photo:PHOTOS['Black Iced Tea'] },
+                    { name:"Green Iced Tea", comp:"Lipton.", photo:PHOTOS['Green Iced Tea'] },
+                    { name:"Mineral Water", comp:"Borjomi, Georgia.", photo:PHOTOS['Mineral Water'] },
+                    { name:"Also available…", comp:"RC Cola, Dobry juice, homemade compote, still/sparkling water, tea.", note:true }
+                ]}
+            ]
+        }
+    ];
+
+    function renderMainScreen() {
+        comboGrid.innerHTML = '';
+        combos.forEach(combo => {
+            const card = document.createElement('div');
+            card.className = 'combo-card';
+            card.innerHTML = `
+                <div class="combo-photo" style="background-image: url('${combo.photo}')">
+                    <div class="combo-number">${combo.id}</div>
+                </div>
+                <div class="combo-body">
+                    <h3>${combo.title}</h3>
+                    <ul class="combo-features">${combo.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                    <div class="combo-price">${combo.price}</div>
                 </div>
             `;
-              grid.appendChild(card);
+            card.addEventListener('click', () => openDetail(combo));
+            comboGrid.appendChild(card);
+        });
+    }
+
+    function openDetail(combo) {
+        let html = `
+            <button class="back-btn" id="backBtn"><span class="back-arrow">←</span> Back to menus</button>
+            <div class="detail-header"><h2>${combo.title}</h2><div class="detail-price-badge">${combo.price}</div></div>
+        `;
+        combo.sections.forEach(section => {
+            html += `<div class="detail-section"><h3>${section.title}</h3>`;
+            if (section.photoGrid) {
+                html += '<div class="detail-photo-grid">';
+                section.items.forEach(item => html += `<div class="detail-photo" style="background-image: url('${item.photo || placeholder}')"></div>`);
+                html += '</div>';
+            }
+            section.items.forEach(item => {
+                if (item.note) {
+                    html += `<div class="detail-item note">${item.name} — ${item.comp}</div>`;
+                } else {
+                    html += `
+                        <div class="detail-item">
+                            <div class="detail-item-img" style="background-image: url('${item.photo || placeholder}')"></div>
+                            <div class="detail-item-content">
+                                <div class="detail-item-name">${item.name}</div>
+                                ${item.comp ? `<div class="detail-item-comp">${item.comp}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
             });
-          section.appendChild(grid);
-          container.appendChild(section);
+            html += '</div>';
         });
+        detailContainer.innerHTML = html;
+        detailScreen.classList.add('active');
+        mainScreen.style.display = 'none';
+        wrapper.scrollTo({ top:0, behavior:'instant' });
+        document.getElementById('backBtn').addEventListener('click', closeDetail);
+    }
 
-        // Техническое меню (сокращенное)
-        const techData = dishes
-          .slice(0, 30)
-          .concat(dishes.slice(-10))
-          .map((d) => ({
-            name: d.name,
-            price: d.price + (d.weight ? "/" + d.weight : ""),
-          }));
-        const techList = document.getElementById("tech-list");
-        techData.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "tech-item";
-          row.innerHTML = `<span class="item-name">${item.name}</span><span class="item-price">${item.price}</span>`;
-          techList.appendChild(row);
-        });
+    function closeDetail() {
+        detailScreen.classList.remove('active');
+        detailContainer.innerHTML = '';
+        mainScreen.style.display = 'flex';
+        wrapper.scrollTo({ top:0, behavior:'instant' });
+    }
 
-        // кнопка вверх
-        window.addEventListener("scroll", () => {
-          document
-            .getElementById("toTop")
-            .classList.toggle("visible", window.pageYOffset > 300);
-        });
-        document.getElementById("toTop").addEventListener("click", (e) => {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      })();
-    </script>
-  </body>
+    renderMainScreen();
+})();
+</script>
+</body>
 </html>
